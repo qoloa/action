@@ -1,0 +1,15 @@
+name: test
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - id: check
+        uses: ./
+        with:
+          path: test/sample.md
+          strict: "true"
+        continue-on-error: true
+      - name: Strict mode fails on the sample's problems
+        run: test "${{ steps.check.outcome }}" = "failure"

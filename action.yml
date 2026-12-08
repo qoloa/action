@@ -1,0 +1,18 @@
+name: "Qoloa copy check"
+description: "Flags vague, inflated or AI-sounding product copy in your repo and annotates the lines in pull requests."
+author: "Qoloa"
+branding:
+  icon: "edit-3"
+  color: "gray-dark"
+inputs:
+  path:
+    description: "File or folder to check"
+    required: false
+    default: "."
+  strict:
+    description: "Fail the job when Qoloa finds a problem (true or false)"
+    required: false
+    default: "false"
+runs:
+  using: "node24"
+  main: "dist/index.js"
